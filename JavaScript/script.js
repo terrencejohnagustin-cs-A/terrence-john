@@ -795,7 +795,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // LIGHT MODE SETTING
+    // LIGHT AND DARK MODE
     const themeToggle = document.getElementById("themeToggle");
 
     function applyTheme(isLight) {
@@ -806,14 +806,19 @@ document.addEventListener("DOMContentLoaded", () => {
             themeToggle.checked = isLight;
         }
 
-        localStorage.setItem("flagQuestLightMode", String(isLight));
+        localStorage.setItem(
+            "flagQuestLightMode",
+            isLight ? "light" : "dark"
+        );
 
     }
 
+    // LOAD SAVED THEME
     const savedTheme = localStorage.getItem("flagQuestLightMode");
 
-    applyTheme(savedTheme === "true");
+    applyTheme(savedTheme === "light" || savedTheme === "true");
 
+    // THEME SWITCH
     if (themeToggle) {
 
         themeToggle.addEventListener("change", () => {

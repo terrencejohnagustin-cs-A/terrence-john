@@ -93,8 +93,8 @@ button {
 .top-header {
     position: relative;
     z-index: 2;
-
     min-height: 85px;
+
     display: flex;
     align-items: center;
     gap: 22px;
@@ -231,8 +231,6 @@ main {
     transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
 }
 
-/* COLORED SIDE ACCENTS */
-
 .difficulty-card::before {
     content: "";
     position: absolute;
@@ -360,26 +358,21 @@ main {
     }
 }
 
-/* CONTENT PAGES */
+/* SETTINGS PAGE */
 
-.content-container {
+.settings-content,
+.about-content {
     max-width: 750px;
     margin: 35px auto;
 }
 
-.content-container h1 {
+.settings-content h1,
+.about-content h1 {
     font-size: 38px;
-    margin-bottom: 12px;
-}
-
-.page-description,
-.about-description {
-    color: var(--muted);
-    line-height: 1.7;
     margin-bottom: 25px;
 }
 
-.setting-card,
+.settings-card,
 .about-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -389,30 +382,41 @@ main {
     backdrop-filter: blur(10px);
 }
 
-.setting-card {
+.settings-option {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
 }
 
-.setting-card p,
-.about-card p {
+.settings-option h3 {
+    color: var(--text);
+    font-size: 20px;
+}
+
+.settings-option p,
+.about-content p {
     color: var(--muted);
     margin-top: 8px;
     line-height: 1.6;
+}
+
+.about-content p {
+    margin-bottom: 18px;
 }
 
 /* TOGGLE SWITCH */
 
 .switch {
     position: relative;
+    display: block;
     width: 52px;
     height: 28px;
     flex-shrink: 0;
 }
 
 .switch input {
+    position: absolute;
     opacity: 0;
     width: 0;
     height: 0;
@@ -420,6 +424,7 @@ main {
 
 .switch-slider {
     position: absolute;
+    display: block;
     inset: 0;
     background: #626879;
     border-radius: 30px;
@@ -447,9 +452,9 @@ main {
     transform: translateX(24px);
 }
 
-/* BOTTOM MODE POP-UP */
+/* GAME MODE POP-UP */
 
-.modal-overlay {
+.mode-overlay {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.55);
@@ -459,7 +464,7 @@ main {
     transition: 0.3s;
 }
 
-.modal-overlay.show {
+.mode-overlay.show {
     opacity: 1;
     visibility: visible;
 }
@@ -469,7 +474,6 @@ main {
     z-index: 201;
     bottom: 0;
     left: 0;
-
     width: 100%;
     max-height: 85vh;
     overflow-y: auto;
@@ -489,31 +493,22 @@ main {
     visibility: visible;
 }
 
-.sheet-handle {
-    width: 42px;
-    height: 5px;
-    background: var(--muted);
-    opacity: 0.5;
-    border-radius: 10px;
-    margin: 0 auto 25px;
-}
-
-.sheet-header {
+.mode-sheet-header {
     text-align: center;
     margin-bottom: 22px;
 }
 
-.sheet-header h2 {
+.mode-sheet-header h2 {
     font-size: 28px;
     margin-bottom: 8px;
 }
 
-.sheet-header p {
+.mode-sheet-header p {
     color: var(--muted);
     font-size: 14px;
 }
 
-.mode-list {
+.mode-options {
     display: flex;
     flex-direction: column;
 }
@@ -545,30 +540,40 @@ main {
     margin: 10px auto;
 }
 
-.game-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-}
-
 .back-button {
     background: var(--card);
     color: var(--text);
     border: 1px solid var(--border);
     padding: 11px 18px;
     border-radius: 12px;
+    margin-bottom: 20px;
 }
 
 .game-information {
     display: flex;
-    gap: 20px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
     color: var(--muted);
     font-size: 14px;
+    margin-bottom: 20px;
 }
 
-.progress-background {
+.game-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.game-info-item strong {
+    color: var(--text);
+}
+
+/* PROGRESS BAR */
+
+.progress-container {
     height: 8px;
+    width: 100%;
     background: var(--card);
     border-radius: 20px;
     overflow: hidden;
@@ -583,15 +588,11 @@ main {
     transition: width 0.3s;
 }
 
+/* QUESTION */
+
 .question-container {
     text-align: center;
     padding: 20px;
-}
-
-.game-mode-label {
-    color: var(--accent);
-    font-size: 14px;
-    margin-bottom: 12px;
 }
 
 .question-container h2 {
@@ -599,7 +600,9 @@ main {
     margin-bottom: 30px;
 }
 
-/* MAIN FLAG IMAGE */
+.question-flag-container {
+    width: 100%;
+}
 
 .question-flag {
     display: block;
@@ -681,14 +684,21 @@ main {
     border-color: var(--accent);
 }
 
+.answer-input::placeholder {
+    color: var(--muted);
+}
+
 .feedback-message {
     min-height: 28px;
     margin: 20px 0;
     font-weight: bold;
 }
 
+/* GAME BUTTONS */
+
 .primary-button,
-.secondary-button {
+.secondary-button,
+.next-button {
     width: 100%;
     max-width: 350px;
     padding: 16px;
@@ -698,17 +708,20 @@ main {
     transition: 0.2s;
 }
 
-.primary-button {
+.primary-button,
+.next-button {
     background: linear-gradient(90deg, #667cff, #9b68e8);
     color: white;
 }
 
-.primary-button:hover:not(:disabled) {
+.primary-button:hover:not(:disabled),
+.next-button:hover:not(:disabled) {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(102, 124, 255, 0.25);
 }
 
-.primary-button:disabled {
+.primary-button:disabled,
+.next-button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
 }
@@ -729,24 +742,72 @@ main {
 
 .results-container h1 {
     font-size: 42px;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 
-.result-card {
+.results-container > p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.final-score-container {
     background: var(--card);
     border: 1px solid var(--border);
     padding: 35px;
     border-radius: 22px;
-    margin-bottom: 25px;
+    margin: 25px 0;
 }
 
-.result-card p {
+.final-score-container span {
     color: var(--muted);
 }
 
-.result-card h2 {
+.final-score-container h2 {
     font-size: 45px;
     margin: 15px 0;
+}
+
+.results-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.results-buttons button {
+    width: 100%;
+    max-width: 350px;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(90deg, #667cff, #9b68e8);
+    transition: 0.2s;
+}
+
+.results-buttons button:hover {
+    transform: translateY(-2px);
+}
+
+/* LIGHT MODE ADJUSTMENTS */
+
+body.light-mode .top-header {
+    background: rgba(255, 255, 255, 0.45);
+    border-bottom: 1px solid var(--border);
+}
+
+body.light-mode .header-nav .nav-button:hover,
+body.light-mode .header-nav .nav-button.active {
+    background: rgba(100, 117, 233, 0.14);
+    color: var(--text);
+}
+
+body.light-mode .question-flag {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+body.light-mode .mode-overlay {
+    background: rgba(30, 25, 55, 0.35);
 }
 
 /* TABLET RESPONSIVE DESIGN */
@@ -765,13 +826,12 @@ main {
     .difficulty-card {
         min-height: 145px;
     }
+
 }
 
 /* MOBILE RESPONSIVE DESIGN */
 
 @media (max-width: 600px) {
-
-    /* HEADER */
 
     .top-header {
         min-height: 70px;
@@ -792,14 +852,10 @@ main {
         font-size: 12px;
     }
 
-    /* PAGES */
-
     .page {
         min-height: calc(100vh - 70px);
         padding: 25px 16px;
     }
-
-    /* HOME PAGE */
 
     .home-content {
         width: 100%;
@@ -825,8 +881,6 @@ main {
         padding: 0 4px;
     }
 
-    /* DIFFICULTY CARDS */
-
     .difficulty-container {
         grid-template-columns: 1fr;
         gap: 14px;
@@ -851,8 +905,6 @@ main {
         font-size: 14px;
     }
 
-    /* MOVING FLAGS */
-
     .flag-marquee {
         margin-top: 45px;
         margin-bottom: 15px;
@@ -869,25 +921,31 @@ main {
         border-radius: 12px;
     }
 
-    /* CONTENT PAGES */
-
-    .content-container {
-        padding: 15px 5px;
+    .settings-content,
+    .about-content {
         margin: 20px auto;
     }
 
-    .content-container h1 {
+    .settings-content h1,
+    .about-content h1 {
         font-size: 32px;
     }
 
-    /* GAME PAGE */
+    .settings-card,
+    .about-card {
+        padding: 18px;
+    }
+
+    .settings-option h3 {
+        font-size: 17px;
+    }
+
+    .settings-option p {
+        font-size: 14px;
+    }
 
     .game-container {
         padding: 5px;
-    }
-
-    .game-top {
-        gap: 10px;
     }
 
     .game-information {
@@ -919,8 +977,6 @@ main {
         min-height: 58px;
     }
 
-    /* RESULTS PAGE */
-
     .results-container {
         padding: 15px 5px;
         margin: 30px auto;
@@ -930,11 +986,9 @@ main {
         font-size: 35px;
     }
 
-    .result-card {
+    .final-score-container {
         padding: 25px 15px;
     }
-
-    /* MODE POP-UP */
 
     .mode-sheet {
         padding: 20px 15px 30px;
@@ -945,6 +999,7 @@ main {
         padding: 12px;
         font-size: 17px;
     }
+
 }
 
 /* REDUCED MOTION */
@@ -961,4 +1016,5 @@ main {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
+
 }
