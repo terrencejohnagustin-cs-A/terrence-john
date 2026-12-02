@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FlagQuest - Test your knowledge of world flags.">
+
+    <title>FlagQuest</title>
+
+    <link rel="icon" type="image/svg+xml" href="../Images/favicon.svg">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="top-header">
+
+        <a class="header-brand" href="#homePage" aria-label="FlagQuest Home">
+            Flag<span>Quest</span>
+        </a>
+
+        <nav class="header-nav">
+            <button class="nav-button active" data-page="homePage">Home</button>
+            <button class="nav-button" data-page="settingsPage">Settings</button>
+            <button class="nav-button" data-page="aboutPage">About</button>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- HOME PAGE -->
+        <section class="page active" id="homePage">
+
+            <div class="home-content">
+
+                <p class="small-heading">WELCOME TO</p>
+
+                <h1 class="home-title">
+                    Flag<span>Quest</span>
+                </h1>
+
+                <p class="home-description">
+                    Test your knowledge of world flags. Pick a difficulty,
+                    choose a game mode, and see how far you can go.
+                </p>
+
+                <!-- DIFFICULTY SELECTION -->
+                <div class="difficulty-container">
+
+                    <button class="difficulty-card easy-card" data-difficulty="easy">
+                        <span class="difficulty-number">15</span>
+                        <span class="difficulty-label">Questions</span>
+                        <span class="difficulty-level">EASY</span>
+                    </button>
+
+                    <button class="difficulty-card normal-card" data-difficulty="normal">
+                        <span class="difficulty-number">25</span>
+                        <span class="difficulty-label">Questions</span>
+                        <span class="difficulty-level">NORMAL</span>
+                    </button>
+
+                    <button class="difficulty-card hard-card" data-difficulty="hard">
+                        <span class="difficulty-number">35</span>
+                        <span class="difficulty-label">Questions</span>
+                        <span class="difficulty-level">HARD</span>
+                    </button>
+
+                    <button class="difficulty-card all-card" data-difficulty="all">
+                        <span class="difficulty-number">All 75</span>
+                        <span class="difficulty-label">Flags Challenge</span>
+                        <span class="difficulty-level">EXPERT</span>
+                    </button>
+
+                </div>
+
+                <!-- MOVING FLAG STRIP -->
+                <div class="flag-marquee" aria-label="A scrolling collection of country flags">
+
+                    <div class="flag-track">
+
+                        <img src="https://flagcdn.com/w160/ph.png" alt="Philippines flag">
+                        <img src="https://flagcdn.com/w160/jp.png" alt="Japan flag">
+                        <img src="https://flagcdn.com/w160/us.png" alt="United States flag">
+                        <img src="https://flagcdn.com/w160/gb.png" alt="United Kingdom flag">
+                        <img src="https://flagcdn.com/w160/kr.png" alt="South Korea flag">
+                        <img src="https://flagcdn.com/w160/fr.png" alt="France flag">
+                        <img src="https://flagcdn.com/w160/de.png" alt="Germany flag">
+                        <img src="https://flagcdn.com/w160/br.png" alt="Brazil flag">
+
+                        <!-- DUPLICATE FLAGS FOR CONTINUOUS ANIMATION -->
+                        <img src="https://flagcdn.com/w160/ph.png" alt="" aria-hidden="true">
+                        <img src="https://flagcdn.com/w160/jp.png" alt="" aria-hidden="true">
+                        <img src="https://flagcdn.com/w160/us.png" alt="" aria-hidden="true">
+                        <img src="https://flagcdn.com/w160/gb.png" alt="" aria-hidden="true">
+                        <img src="https://flagcdn.com/w160/kr.png" alt="" aria-hidden="true">
+                        <img src="https://flagcdn.com/w160/fr.png" alt="" aria-hidden="true">
+                        <img src="https://flagcdn.com/w160/de.png" alt="" aria-hidden="true">
+                        <img src="https://flagcdn.com/w160/br.png" alt="" aria-hidden="true">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section class="page" id="settingsPage">
+
+            <div class="content-container">
+
+                <h1>Settings</h1>
+
+                <p class="page-description">
+                    Customize your FlagQuest experience.
+                </p>
+
+                <div class="setting-card">
+
+                    <div>
+                        <h3>Light Mode</h3>
+                        <p>Turn light mode on or off.</p>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" id="themeToggle">
+                        <span class="switch-slider"></span>
+                    </label>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section class="page" id="aboutPage">
+
+            <div class="content-container">
+
+                <h1>About FlagQuest</h1>
+
+                <p class="about-description">
+                    FlagQuest is an interactive flag-guessing game that helps
+                    players learn about countries and their national flags.
+                </p>
+
+                <div class="about-card">
+                    <h3>How to Play</h3>
+                    <p>
+                        Choose a difficulty level, select a game mode, and
+                        answer the questions. Your score will be displayed
+                        when you finish the game.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <h3>Game Modes</h3>
+                    <p>
+                        FlagQuest includes Guess the Country, Guess the Flag,
+                        Type It, Flip It, and Spell It.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- GAME PAGE -->
+        <section class="page" id="gamePage">
+
+            <div class="game-container">
+
+                <div class="game-top">
+
+                    <button class="back-button" id="backToHome">
+                        Back
+                    </button>
+
+                    <div class="game-information">
+                        <span id="questionCounter">Question 1 / 15</span>
+                        <span id="scoreDisplay">Score: 0</span>
+                    </div>
+
+                </div>
+
+                <div class="progress-background">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <div class="question-container">
+
+                    <p class="game-mode-label" id="gameModeLabel"></p>
+
+                    <h2 id="questionTitle">
+                        What country does this flag belong to?
+                    </h2>
+
+                    <img
+                        src=""
+                        alt="Country flag"
+                        id="questionFlag"
+                        class="question-flag"
+                    >
+
+                    <div id="answerArea" class="answer-area"></div>
+
+                    <p id="feedbackMessage" class="feedback-message"></p>
+
+                    <button id="nextButton" class="primary-button" disabled>
+                        Next Question
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- RESULTS PAGE -->
+        <section class="page" id="resultsPage">
+
+            <div class="results-container">
+
+                <p class="small-heading">GAME COMPLETED</p>
+
+                <h1>Your Results</h1>
+
+                <div class="result-card">
+                    <p>Your Score</p>
+                    <h2 id="finalScore">0 / 15</h2>
+                    <p id="resultMessage">Good job!</p>
+                </div>
+
+                <button class="primary-button" id="playAgainButton">
+                    Play Again
+                </button>
+
+                <button class="secondary-button" id="resultHomeButton">
+                    Back to Home
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- GAME MODE BOTTOM POP-UP -->
+    <div class="modal-overlay" id="modeOverlay"></div>
+
+    <section class="mode-sheet" id="modeSheet" aria-hidden="true">
+
+        <div class="sheet-handle"></div>
+
+        <div class="sheet-header">
+            <h2>New Game</h2>
+            <p id="selectedDifficultyText">Select a game mode</p>
+        </div>
+
+        <div class="mode-list">
+
+            <button class="mode-option" data-mode="country">
+                <span>Guess the Country</span>
+            </button>
+
+            <button class="mode-option" data-mode="flag">
+                <span>Guess the Flag</span>
+            </button>
+
+            <button class="mode-option" data-mode="type">
+                <span>Type It</span>
+            </button>
+
+            <button class="mode-option" data-mode="flip">
+                <span>Flip It</span>
+            </button>
+
+            <button class="mode-option" data-mode="spell">
+                <span>Spell It</span>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- COUNTRY DATA -->
+    <script src="../JavaScript/Levels/easy.js"></script>
+    <script src="../JavaScript/Levels/normal.js"></script>
+    <script src="../JavaScript/Levels/hard.js"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="../JavaScript/script.js"></script>
+
+</body>
+</html>

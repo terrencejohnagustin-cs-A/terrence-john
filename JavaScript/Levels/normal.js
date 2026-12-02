@@ -1,0 +1,28 @@
+
+const normalCountries = [
+    { name: "Mexico", code: "mx" },
+    { name: "Spain", code: "es" },
+    { name: "Portugal", code: "pt" },
+    { name: "Argentina", code: "ar" },
+    { name: "South Africa", code: "za" },
+    { name: "Saudi Arabia", code: "sa" },
+    { name: "Turkey", code: "tr" },
+    { name: "Vietnam", code: "vn" },
+    { name: "Malaysia", code: "my" },
+    { name: "Singapore", code: "sg" },
+    { name: "New Zealand", code: "nz" },
+    { name: "Switzerland", code: "ch" },
+    { name: "Netherlands", code: "nl" },
+    { name: "Sweden", code: "se" },
+    { name: "Norway", code: "no" },
+    { name: "Greece", code: "gr" },
+    { name: "Egypt", code: "eg" },
+    { name: "Pakistan", code: "pk" },
+    { name: "Bangladesh", code: "bd" },
+    { name: "Ukraine", code: "ua" },
+    { name: "Ireland", code: "ie" },
+    { name: "Belgium", code: "be" },
+    { name: "Poland", code: "pl" },
+    { name: "Chile", code: "cl" },
+    { name: "Colombia", code: "co" }
+];
