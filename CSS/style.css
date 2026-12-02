@@ -39,7 +39,9 @@ body {
     transition: background 0.3s, color 0.3s;
 }
 
-/* GEOGRAPHY GRID BACKGROUND */
+/* =====================================
+   GEOGRAPHY GRID BACKGROUND
+===================================== */
 
 body::before {
     content: "";
@@ -66,7 +68,9 @@ body::before {
         );
 }
 
-/* LIGHT MODE */
+/* =====================================
+   LIGHT MODE
+===================================== */
 
 body.light-mode {
     --background: #f2f4fa;
@@ -97,8 +101,8 @@ button {
 .top-header {
     position: relative;
     z-index: 2;
-
     min-height: 85px;
+
     display: flex;
     align-items: center;
     gap: 22px;
@@ -142,6 +146,18 @@ button {
 .header-nav .nav-button.active {
     background: rgba(255, 255, 255, 0.13);
     color: var(--text);
+}
+
+/* LIGHT MODE HEADER */
+
+body.light-mode .top-header {
+    background: rgba(255, 255, 255, 0.45);
+    border-bottom-color: var(--border);
+}
+
+body.light-mode .header-nav .nav-button:hover,
+body.light-mode .header-nav .nav-button.active {
+    background: rgba(100, 117, 233, 0.12);
 }
 
 /* =====================================
@@ -239,8 +255,6 @@ main {
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
     transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
 }
-
-/* COLORED SIDE ACCENTS */
 
 .difficulty-card::before {
     content: "";
@@ -372,48 +386,78 @@ main {
 }
 
 /* =====================================
-   CONTENT PAGES
+   SETTINGS PAGE
 ===================================== */
 
-.content-container {
-    max-width: 750px;
-    margin: 35px auto;
+.settings-content,
+.about-content {
+    width: min(750px, 100%);
+    margin: 45px auto;
 }
 
-.content-container h1 {
+.settings-content h1,
+.about-content h1 {
     font-size: 38px;
-    margin-bottom: 12px;
-}
-
-.page-description,
-.about-description {
-    color: var(--muted);
-    line-height: 1.7;
     margin-bottom: 25px;
+    color: var(--text);
 }
 
-.setting-card,
-.about-card {
+/* SETTINGS CARD */
+
+.settings-card {
+    width: 100%;
+    padding: 25px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 18px;
-    padding: 22px;
-    margin-top: 18px;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
 }
 
-.setting-card {
+.settings-option {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
 }
 
-.setting-card p,
-.about-card p {
+.settings-option > div {
+    flex: 1;
+    text-align: left;
+}
+
+.settings-option h3 {
+    font-size: 19px;
+    color: var(--text);
+    margin-bottom: 7px;
+}
+
+.settings-option p {
     color: var(--muted);
-    margin-top: 8px;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   ABOUT PAGE
+===================================== */
+
+.about-content {
+    line-height: 1.7;
+}
+
+.about-content p {
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 18px;
 }
 
 /* =====================================
@@ -422,12 +466,15 @@ main {
 
 .switch {
     position: relative;
+    display: block;
     width: 52px;
     height: 28px;
     flex-shrink: 0;
+    margin-left: auto;
 }
 
 .switch input {
+    position: absolute;
     opacity: 0;
     width: 0;
     height: 0;
@@ -463,20 +510,38 @@ main {
 }
 
 /* =====================================
-   BOTTOM MODE POP-UP
+   LIGHT MODE CONTENT COLORS
 ===================================== */
 
-.modal-overlay {
+body.light-mode .settings-card,
+body.light-mode .about-card {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+body.light-mode .difficulty-card {
+    box-shadow: 0 10px 25px rgba(55, 45, 100, 0.08);
+}
+
+body.light-mode .question-flag,
+body.light-mode #questionFlag {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* =====================================
+   GAME MODE POP-UP
+===================================== */
+
+.mode-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
     z-index: 200;
+    background: rgba(0, 0, 0, 0.55);
     opacity: 0;
     visibility: hidden;
     transition: 0.3s;
 }
 
-.modal-overlay.show {
+.mode-overlay.show {
     opacity: 1;
     visibility: visible;
 }
@@ -494,7 +559,7 @@ main {
     background: var(--sheet);
     color: var(--text);
     border-radius: 24px 24px 0 0;
-    padding: 15px 25px 35px;
+    padding: 25px 25px 35px;
 
     transform: translateY(100%);
     visibility: hidden;
@@ -506,31 +571,22 @@ main {
     visibility: visible;
 }
 
-.sheet-handle {
-    width: 42px;
-    height: 5px;
-    background: var(--muted);
-    opacity: 0.5;
-    border-radius: 10px;
-    margin: 0 auto 25px;
-}
-
-.sheet-header {
+.mode-sheet-header {
     text-align: center;
     margin-bottom: 22px;
 }
 
-.sheet-header h2 {
+.mode-sheet-header h2 {
     font-size: 28px;
     margin-bottom: 8px;
 }
 
-.sheet-header p {
+.mode-sheet-header p {
     color: var(--muted);
     font-size: 14px;
 }
 
-.mode-list {
+.mode-options {
     display: flex;
     flex-direction: column;
 }
@@ -581,12 +637,14 @@ main {
 
 .game-information {
     display: flex;
+    justify-content: space-between;
     gap: 20px;
     color: var(--muted);
     font-size: 14px;
+    margin-top: 20px;
 }
 
-.progress-background {
+.progress-container {
     height: 8px;
     background: var(--card);
     border-radius: 20px;
@@ -607,12 +665,6 @@ main {
     padding: 20px;
 }
 
-.game-mode-label {
-    color: var(--accent);
-    font-size: 14px;
-    margin-bottom: 12px;
-}
-
 .question-container h2 {
     font-size: 25px;
     margin-bottom: 30px;
@@ -620,7 +672,8 @@ main {
 
 /* MAIN FLAG IMAGE */
 
-.question-flag {
+.question-flag,
+#questionFlag {
     display: block;
     width: min(360px, 85%);
     height: 210px;
@@ -706,6 +759,9 @@ main {
     font-weight: bold;
 }
 
+/* GAME BUTTONS */
+
+.next-button,
 .primary-button,
 .secondary-button {
     width: 100%;
@@ -717,16 +773,19 @@ main {
     transition: 0.2s;
 }
 
+.next-button,
 .primary-button {
     background: linear-gradient(90deg, #667cff, #9b68e8);
     color: white;
 }
 
+.next-button:hover:not(:disabled),
 .primary-button:hover:not(:disabled) {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(102, 124, 255, 0.25);
 }
 
+.next-button:disabled,
 .primary-button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
@@ -753,21 +812,49 @@ main {
     margin-bottom: 30px;
 }
 
-.result-card {
+.results-container p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.final-score-container {
     background: var(--card);
     border: 1px solid var(--border);
     padding: 35px;
     border-radius: 22px;
-    margin-bottom: 25px;
+    margin: 25px 0;
 }
 
-.result-card p {
+.final-score-container span {
     color: var(--muted);
 }
 
-.result-card h2 {
+.final-score-container h2 {
     font-size: 45px;
     margin: 15px 0;
+    color: var(--text);
+}
+
+.results-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.results-buttons button {
+    width: 100%;
+    max-width: 350px;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #667cff, #9b68e8);
+    color: white;
+    transition: 0.2s;
+}
+
+.results-buttons button:hover {
+    transform: translateY(-2px);
 }
 
 /* =====================================
@@ -775,8 +862,6 @@ main {
 ===================================== */
 
 @media (max-width: 600px) {
-
-    /* HEADER */
 
     .top-header {
         min-height: 70px;
@@ -797,14 +882,10 @@ main {
         font-size: 12px;
     }
 
-    /* PAGES */
-
     .page {
         min-height: calc(100vh - 70px);
         padding: 25px 16px;
     }
-
-    /* HOME PAGE */
 
     .home-content {
         margin-top: 12px;
@@ -828,8 +909,6 @@ main {
         line-height: 1.65;
         padding: 0 4px;
     }
-
-    /* DIFFICULTY CARDS */
 
     .difficulty-container {
         grid-template-columns: 1fr;
@@ -855,8 +934,6 @@ main {
         font-size: 14px;
     }
 
-    /* MOVING FLAGS */
-
     .flag-marquee {
         margin-top: 45px;
         margin-bottom: 15px;
@@ -873,25 +950,34 @@ main {
         border-radius: 12px;
     }
 
-    /* CONTENT PAGES */
-
-    .content-container {
-        padding: 15px 5px;
-        margin: 20px auto;
+    .settings-content,
+    .about-content {
+        margin: 25px auto;
     }
 
-    .content-container h1 {
+    .settings-content h1,
+    .about-content h1 {
         font-size: 32px;
     }
 
-    /* GAME PAGE */
+    .settings-card {
+        padding: 20px;
+    }
+
+    .settings-option {
+        gap: 12px;
+    }
+
+    .settings-option h3 {
+        font-size: 17px;
+    }
+
+    .settings-option p {
+        font-size: 13px;
+    }
 
     .game-container {
         padding: 5px;
-    }
-
-    .game-top {
-        gap: 10px;
     }
 
     .game-information {
@@ -908,7 +994,8 @@ main {
         line-height: 1.4;
     }
 
-    .question-flag {
+    .question-flag,
+    #questionFlag {
         width: min(320px, 90%);
         height: 190px;
         margin-bottom: 25px;
@@ -923,8 +1010,6 @@ main {
         min-height: 58px;
     }
 
-    /* RESULTS PAGE */
-
     .results-container {
         padding: 15px 5px;
         margin: 30px auto;
@@ -934,11 +1019,9 @@ main {
         font-size: 35px;
     }
 
-    .result-card {
+    .final-score-container {
         padding: 25px 15px;
     }
-
-    /* MODE POP-UP */
 
     .mode-sheet {
         padding: 20px 15px 30px;
@@ -951,8 +1034,10 @@ main {
     }
 }
 
+/* =====================================
+   REDUCED MOTION
+===================================== */
 
-   /*REDUCED MOTION*/
 @media (prefers-reduced-motion: reduce) {
 
     .flag-track {
