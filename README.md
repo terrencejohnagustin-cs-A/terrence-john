@@ -1,2 +1,0 @@
-# terrence-john
-only me
